@@ -1,0 +1,13 @@
+version: '3'
+services:
+  todosDB:
+    image: postgres:15.3
+    container_name: todos-db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: todos_user
+      POSTGRES_PASSWORD: todos_password
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
